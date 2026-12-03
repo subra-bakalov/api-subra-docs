@@ -4,6 +4,15 @@
 
 Changes to the Subra Products API that affect an integration. The newest entry is first. The full description is in the [guide](README.en.md).
 
+## 2026-12-03
+
+Two optional product fields:
+
+- `contragentItemCode` — the counterparty's item code, up to 128 characters. An empty string is stored as `null`.
+- `basePrice` — a base price as text, in the same form as `price`. The selling price stays in `price`.
+
+The catalog returns the same values as `contragent_item_code` and `base_price`. Omitting them leaves product creation unchanged.
+
 ## 2026-11-19
 
 The approved catalog now has two levels.

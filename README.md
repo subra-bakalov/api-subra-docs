@@ -192,6 +192,8 @@ Idempotency-Key: c3b6d2f1-7b5a-4f8b-9d2a-1f2e3d4c5b6a  # Опционално
   "currencyId": 1,
   "price": "8.66",
   "oldPrice": "12.90",
+  "basePrice": "7.20",
+  "contragentItemCode": "ART-100245",
   "quantity": 56,
   "barcode": "3800123456789",
   "babh": "BG202600123",
@@ -558,7 +560,7 @@ X-Approved-Products-Key: <approved_products_key>
 }
 ```
 
-Всеки елемент съдържа `id`, `partner_tag`, `title`, `brand`, `slug`, `barcode`, `price`, `old_price`, `quantity`, `visibility`, `category_id`, `category_ids`, `images`, `flags` и датите `created_at` и `updated_at`.
+Всеки елемент съдържа `id`, `partner_tag`, `title`, `brand`, `slug`, `barcode`, `contragent_item_code`, `price`, `old_price`, `base_price`, `quantity`, `visibility`, `category_id`, `category_ids`, `images`, `flags` и датите `created_at` и `updated_at`. `base_price` и `contragent_item_code` са незадължителни и може да са `null`.
 
 `description`, `leaflet`, `search_words` и meta полетата са само в детайла. Ако резултатът не се е променил, заявка със същия `If-None-Match` получава `304` и празно тяло. Отговорът се пази 45 секунди. `updated_since` е часът на последното успешно теглене. Когато е подаден, махнете от магазина всеки номер в `removed`: продуктът е отхвърлен или скрит. Пълното теглене без `updated_since` връща празен `removed` и не се ползва за триене. Чакащ продукт не влиза в `removed`. Ако `removed_has_more` е `true`, продължете с `removed_cursor`.
 
@@ -651,6 +653,8 @@ Authorization: Bearer <main_api_token>
 | `categoryIds` | array | Допълнителни категории | `[35, 87]` |
 | `currencyId` | integer | Валута (по подразбиране 1=BGN) | `1` |
 | `oldPrice` | string | Стара цена | `"14.90"` |
+| `basePrice` | string | Базова цена, отделно от продажната `price` | `"7.20"` |
+| `contragentItemCode` | string | Код на артикула при контрагента, до 128 символа | `"ART-100245"` |
 | `quantity` | integer | Наличност | `56` |
 | `barcode` | string | Баркод | `"3800123456789"` |
 | `babh` | string | БАБХ номер | `"BG202600123"` |

@@ -197,6 +197,8 @@ Idempotency-Key: c3b6d2f1-7b5a-4f8b-9d2a-1f2e3d4c5b6a  # Optional
   "currencyId": 1,
   "price": "8.66",
   "oldPrice": "12.90",
+  "basePrice": "7.20",
+  "contragentItemCode": "ART-100245",
   "quantity": 56,
   "barcode": "3800123456789",
   "babh": "BG202600123",
@@ -567,7 +569,7 @@ With a client token the same two levels are `GET /api/v1/approved-products` and 
 }
 ```
 
-Each item includes `id`, `partner_tag`, `title`, `brand`, `slug`, `barcode`, `price`, `old_price`, `quantity`, `visibility`, `category_id`, `category_ids`, `images`, `flags`, `created_at`, and `updated_at`.
+Each item includes `id`, `partner_tag`, `title`, `brand`, `slug`, `barcode`, `contragent_item_code`, `price`, `old_price`, `base_price`, `quantity`, `visibility`, `category_id`, `category_ids`, `images`, `flags`, `created_at`, and `updated_at`. `base_price` and `contragent_item_code` are optional and may be `null`.
 
 `description`, `leaflet`, `search_words`, and the meta fields are only on the detail resource. When the result is unchanged, a request with the same `If-None-Match` receives `304` and an empty body. The response is kept for 45 seconds. `updated_since` is the time of the last successful pull. When it is set, remove every id in `removed` from the store: the product was rejected or hidden. A full pull without `updated_since` returns an empty `removed` and is not a delete list. A pending product is not included in `removed`. When `removed_has_more` is `true`, continue with `removed_cursor`.
 
@@ -660,6 +662,8 @@ The list contains only orders whose partner products all belong to this partner.
 | `categoryIds` | array | Additional categories | `[35, 87]` |
 | `currencyId` | integer | Currency (default 1 = BGN) | `1` |
 | `oldPrice` | string | Previous price | `"14.90"` |
+| `basePrice` | string | Base price, separate from the selling `price` | `"7.20"` |
+| `contragentItemCode` | string | The counterparty's item code, up to 128 characters | `"ART-100245"` |
 | `quantity` | integer | Stock quantity | `56` |
 | `barcode` | string | Barcode | `"3800123456789"` |
 | `babh` | string | Bulgarian Food Safety Agency (BABH) number | `"BG202600123"` |
